@@ -19,7 +19,7 @@ import java.util.List;
 
 @Mixin(ServerTeleportationManager.class)
 public class MixinServerTeleportationManager {
-    @Inject(method = "teleportPlayer", at = @At("TAIL"))
+    @Inject(method = "teleportPlayer", at = @At("TAIL"), remap = false)
     private void teleportPlayer(ServerPlayerEntity player, RegistryKey<World> dimensionTo, Vec3d newEyePos, CallbackInfo ci) {
         ServerWorld world = DimensionHelper.getWorld(dimensionTo, player.server);
 

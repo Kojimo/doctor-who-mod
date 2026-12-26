@@ -96,15 +96,28 @@ public abstract class BaseTardisDoorsBlock<C extends BaseTardisDoorsBlockEntity>
     @Override
     @SuppressWarnings("deprecation")
     public VoxelShape getOutlineShape(BlockState blockState, BlockView blockView, BlockPos blockPos, ShapeContext context) {
-        if (blockState.get(OPEN)) {
-            return switch (blockState.get(FACING)) {
-                case NORTH -> VoxelShapes.union(this.shapeNorthOpened, this.shapeNorthOpened.offset(this.shapeOffset, 0.0, 0.0));
-                case SOUTH -> VoxelShapes.union(this.shapeSouthOpened, this.shapeSouthOpened.offset(this.shapeOffset, 0.0, 0.0));
-                case EAST -> VoxelShapes.union(this.shapeEastOpened, this.shapeEastOpened.offset(0, 0, this.shapeOffset));
-                default -> VoxelShapes.union(this.shapeWestOpened, this.shapeWestOpened.offset(0, 0, this.shapeOffset));
-            };
-        }
+        VoxelShape closedShape = this.getClosedShape(blockState);
 
+        // The whole doorway stays clickable, the open frame alone is too thin to close the doors
+        return blockState.get(OPEN) ? VoxelShapes.union(closedShape, this.getOpenedShape(blockState)) : closedShape;
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public VoxelShape getCollisionShape(BlockState blockState, BlockView blockView, BlockPos blockPos, ShapeContext context) {
+        return blockState.get(OPEN) ? this.getOpenedShape(blockState) : this.getClosedShape(blockState);
+    }
+
+    private VoxelShape getOpenedShape(BlockState blockState) {
+        return switch (blockState.get(FACING)) {
+            case NORTH -> VoxelShapes.union(this.shapeNorthOpened, this.shapeNorthOpened.offset(this.shapeOffset, 0.0, 0.0));
+            case SOUTH -> VoxelShapes.union(this.shapeSouthOpened, this.shapeSouthOpened.offset(this.shapeOffset, 0.0, 0.0));
+            case EAST -> VoxelShapes.union(this.shapeEastOpened, this.shapeEastOpened.offset(0, 0, this.shapeOffset));
+            default -> VoxelShapes.union(this.shapeWestOpened, this.shapeWestOpened.offset(0, 0, this.shapeOffset));
+        };
+    }
+
+    private VoxelShape getClosedShape(BlockState blockState) {
         return switch (blockState.get(FACING)) {
             case NORTH -> this.shapeNorth;
             case SOUTH -> this.shapeSouth;

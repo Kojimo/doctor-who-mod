@@ -1,6 +1,7 @@
 package net.drgmes.dwm.compat.immersiveportals.neoforge;
 
-import net.minecraft.network.packet.Packet;
+import net.minecraft.network.packet.CustomPayload;
+import net.minecraft.network.packet.s2c.common.CustomPayloadS2CPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 
@@ -9,10 +10,11 @@ public class ImmersivePortalsUtilsImpl {
     public static void sendSyncPacket(MinecraftServer server) {
         try {
             Class<?> packetClass = Class.forName("qouteall.q_misc_util.MiscNetworking$DimIdSyncPacket");
-            Object packet = packetClass.getMethod("createPacket", MinecraftServer.class).invoke(null, server);
+            Object payload = packetClass.getMethod("createPacket", MinecraftServer.class).invoke(null, server);
+            CustomPayloadS2CPacket packet = new CustomPayloadS2CPacket((CustomPayload) payload);
 
             for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
-                player.networkHandler.send((Packet<?>) packet, null);
+                player.networkHandler.send(packet, null);
             }
         }
         catch (ReflectiveOperationException | ClassCastException e) {

@@ -80,4 +80,14 @@ subprojects {
     tasks.withType(JavaCompile).configureEach {
         it.options.release = 21
     }
+
+    // Generated resources are not versioned, a jar built without them crashes the game
+    def generatedData = rootProject.file('common/src/main/generated/data/dwm/worldgen/placed_feature')
+    tasks.matching { it.name == 'shadowJar' }.configureEach {
+        doFirst {
+            if (!generatedData.directory) {
+                throw new GradleException('Generated resources are missing: run "gradle :fabric:runDatagen" before building the jar.')
+            }
+        }
+    }
 }

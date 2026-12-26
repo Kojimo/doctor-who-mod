@@ -6,6 +6,7 @@ import net.drgmes.dwm.common.tardis.TardisStateManager;
 import net.drgmes.dwm.common.tardis.exteriors.TardisExteriorEntry;
 import net.drgmes.dwm.setup.ModBlocks;
 import net.drgmes.dwm.utils.helpers.TardisHelper;
+import net.minecraft.entity.Entity;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.structure.StructurePlacementData;
@@ -120,8 +121,9 @@ public class ImmersivePortals {
             ((IMixinPortal) this.portalFromTardis).markAsTardisEntrance().setTardisId(worldId);
             ((IMixinPortal) this.portalToTardis).markAsTardisEntrance().setTardisId(worldId);
 
-            World portalFromTardisWorld = this.portalFromTardis.getWorld();
-            World portalToTardisWorld = this.portalToTardis.getWorld();
+            // Cast to Entity: Portal is not remapped on NeoForge and would keep the Yarn method name
+            World portalFromTardisWorld = ((Entity) this.portalFromTardis).getWorld();
+            World portalToTardisWorld = ((Entity) this.portalToTardis).getWorld();
             if (portalFromTardisWorld != null) portalFromTardisWorld.spawnEntity(this.portalFromTardis);
             if (portalToTardisWorld != null) portalToTardisWorld.spawnEntity(this.portalToTardis);
         }
