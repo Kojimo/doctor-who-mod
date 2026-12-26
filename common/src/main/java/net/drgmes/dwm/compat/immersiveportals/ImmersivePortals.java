@@ -95,6 +95,9 @@ public class ImmersivePortals {
         public void createEntrancePortals() {
             if (this.tardis.getWorld() == null) return;
 
+            // The exterior can be inside another TARDIS not loaded yet at server start, validatePortals will retry
+            if (this.tardis.getWorld().getServer().getWorld(this.tardis.getCurrentExteriorDimension()) == null) return;
+
             TardisExteriorEntry exteriorType = this.tardis.getExteriorType();
             BaseTardisDoorsBlockEntity doorTile = this.tardis.getMainInteriorDoorsTile();
 
