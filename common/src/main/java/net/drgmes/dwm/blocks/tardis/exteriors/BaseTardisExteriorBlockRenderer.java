@@ -52,7 +52,7 @@ public abstract class BaseTardisExteriorBlockRenderer<C extends BaseTardisExteri
     public void render(C tile, float delta, MatrixStack matrixStack, VertexConsumerProvider buffer, int light, int overlay) {
         DoubleBlockHalf half = tile.getCachedState().get(BaseTardisExteriorBlock.HALF);
         if (half != DoubleBlockHalf.LOWER) return;
-        if (ImmersivePortalsIrisCompat.shouldHideExteriorShellForPortalView()) return;
+        if (ImmersivePortalsIrisCompat.shouldHideExteriorShellForPortalView(tile.getPos())) return;
 
         boolean hasImmersivePortals = ModCompats.immersivePortals();
         boolean hasEnabledIrisShaders = ModCompats.iris() && Iris.isShaderPackInUse();
